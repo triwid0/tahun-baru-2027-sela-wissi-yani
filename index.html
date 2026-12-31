@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FFF9DB">
+  <title>Kejutan Tahun Baru 2027</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Latar belakang pola pita & hati yang sangat samar -->
+  <div class="bg-pattern" aria-hidden="true"></div>
+
+  <!-- Partikel hati & kilau melayang pelan -->
+  <div class="bg-particles" id="bg-particles" aria-hidden="true"></div>
+
+  <!-- Layer ledakan hati / confetti -->
+  <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+
+  <!-- Tombol kontrol musik latar -->
+  <button
+    type="button"
+    class="music-toggle"
+    id="music-toggle"
+    aria-label="Putar atau nyalakan musik latar"
+    aria-pressed="false"
+    title="Musik Latar"
+  >
+    <svg class="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M11 5L6 9H3v6h3l5 4V5z" fill="currentColor" />
+      <path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      <path d="M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+    </svg>
+    <svg class="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M11 5L6 9H3v6h3l5 4V5z" fill="currentColor" />
+      <path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+    </svg>
+  </button>
+
+  <!-- Pengumuman status untuk aksesibilitas -->
+  <div class="sr-only" id="sr-announcer" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Wadah utama mobile-first (maks 440px di tengah) -->
+  <main class="app-shell">
+    <div class="stage" id="stage">
+
+      <!-- LAYAR 1: PASSWORD -->
+      <section class="screen is-active" data-screen="0" aria-labelledby="lock-title">
+        <div class="card lock-card" id="lock-card">
+          <span class="pill-badge" data-text="screens.lock.badge">Untuk Sayangku</span>
+          <h1 class="screen-title" id="lock-title" data-text="screens.lock.title">
+            Halo sayang, ada kejutan nih
+          </h1>
+
+          <!-- 6 Indikator Hati -->
+          <div
+            class="heart-indicators"
+            id="heart-indicators"
+            role="status"
+            aria-label="0 dari 6 angka dimasukkan"
+          >
+            <span class="heart-dot" data-index="0" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.5-9.1C.7 8.4 2.7 4.5 6.4 4.1c2.1-.2 4 .9 5.6 2.7 1.6-1.8 3.5-2.9 5.6-2.7 3.7.4 5.7 4.3 3.9 7.8C19.2 16.4 12 21 12 21z"/></svg>
+            </span>
+            <span class="heart-dot" data-index="1" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.5-9.1C.7 8.4 2.7 4.5 6.4 4.1c2.1-.2 4 .9 5.6 2.7 1.6-1.8 3.5-2.9 5.6-2.7 3.7.4 5.7 4.3 3.9 7.8C19.2 16.4 12 21 12 21z"/></svg>
+            </span>
+            <span class="heart-dot" data-index="2" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.5-9.1C.7 8.4 2.7 4.5 6.4 4.1c2.1-.2 4 .9 5.6 2.7 1.6-1.8 3.5-2.9 5.6-2.7 3.7.4 5.7 4.3 3.9 7.8C19.2 16.4 12 21 12 21z"/></svg>
+            </span>
+            <span class="heart-dot" data-index="3" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.5-9.1C.7 8.4 2.7 4.5 6.4 4.1c2.1-.2 4 .9 5.6 2.7 1.6-1.8 3.5-2.9 5.6-2.7 3.7.4 5.7 4.3 3.9 7.8C19.2 16.4 12 21 12 21z"/></svg>
+            </span>
+            <span class="heart-dot" data-index="4" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.5-9.1C.7 8.4 2.7 4.5 6.4 4.1c2.1-.2 4 .9 5.6 2.7 1.6-1.8 3.5-2.9 5.6-2.7 3.7.4 5.7 4.3 3.9 7.8C19.2 16.4 12 21 12 21z"/></svg>
+            </span>
+            <span class="heart-dot" data-index="5" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.5-9.1C.7 8.4 2.7 4.5 6.4 4.1c2.1-.2 4 .9 5.6 2.7 1.6-1.8 3.5-2.9 5.6-2.7 3.7.4 5.7 4.3 3.9 7.8C19.2 16.4 12 21 12 21z"/></svg>
+            </span>
+          </div>
+
+          <p class="lock-hint">
+            <span class="hint-label" data-text="screens.lock.hintLabel">Petunjuk:</span>
+            <span data-text="screens.lock.hint">tanggal ulang tahun kamu</span>
+          </p>
+
+          <p class="lock-feedback" id="lock-feedback" role="alert" aria-live="assertive"></p>
+
+          <!-- Keypad 0-9 dan tombol hapus -->
+          <div class="keypad" role="group" aria-label="Keypad angka sandi">
+            <button type="button" class="key-btn" data-key="1">1</button>
+            <button type="button" class="key-btn" data-key="2">2</button>
+            <button type="button" class="key-btn" data-key="3">3</button>
+            <button type="button" class="key-btn" data-key="4">4</button>
+            <button type="button" class="key-btn" data-key="5">5</button>
+            <button type="button" class="key-btn" data-key="6">6</button>
+            <button type="button" class="key-btn" data-key="7">7</button>
+            <button type="button" class="key-btn" data-key="8">8</button>
+            <button type="button" class="key-btn" data-key="9">9</button>
+            <span class="key-spacer" aria-hidden="true"></span>
+            <button type="button" class="key-btn" data-key="0">0</button>
+            <button
+              type="button"
+              class="key-btn key-btn--action"
+              data-action="backspace"
+              aria-label="Hapus satu angka"
+              title="Hapus"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M21 6H9.5a2 2 0 0 0-1.5.7L3 12l5 5.3a2 2 0 0 0 1.5.7H21a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1z"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M17 9.5l-4.5 5M12.5 9.5l4.5 5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- LAYAR 2: AMPLOP (Tanpa Card Putih) -->
+      <section class="screen screen--envelope" data-screen="1" aria-label="Amplop kejutan" aria-hidden="true" inert>
+        <div class="envelope-scene">
+          <button
+            type="button"
+            class="envelope-trigger"
+            id="envelope-trigger"
+            aria-label="Buka amplop surat untuk sayangku"
+          >
+            <div class="envelope-drop">
+              <div class="envelope-float">
+                <div class="envelope" id="main-envelope">
+                  <!-- Tutup belakang segitiga dengan titik-titik putih di tepi -->
+                  <div class="envelope-flap-wrap" aria-hidden="true">
+                    <svg class="envelope-flap-svg" viewBox="0 0 320 128" preserveAspectRatio="none">
+                      <path
+                        d="M10 124 L152 10 Q160 3 168 10 L310 124 Z"
+                        fill="#F8D264"
+                      />
+                      <path
+                        d="M24 116 L154 19 Q160 14 166 19 L296 116"
+                        fill="none"
+                        stroke="#FFFFFF"
+                        stroke-width="4"
+                        stroke-linecap="round"
+                        stroke-dasharray="0.5 11"
+                      />
+                    </svg>
+                  </div>
+
+                  <!-- Bagian dalam amplop -->
+                  <div class="envelope-interior" aria-hidden="true"></div>
+
+                  <!-- Kertas surat bergaris yang menyembul -->
+                  <div class="envelope-letter-peek" id="envelope-letter-peek">
+                    <div class="peek-paper-lines" aria-hidden="true"></div>
+                    <p class="peek-heading">
+                      <span data-text="screens.envelope.paperHeading">Teruntuk Sayangku</span>
+                      <svg class="peek-heart-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 21s-7.2-4.6-9.5-9.1C.7 8.4 2.7 4.5 6.4 4.1c2.1-.2 4 .9 5.6 2.7 1.6-1.8 3.5-2.9 5.6-2.7 3.7.4 5.7 4.3 3.9 7.8C19.2 16.4 12 21 12 21z"/>
+                      </svg>
+                    </p>
+                  </div>
+
+                  <!-- Lipatan depan membentuk huruf V + garis putus pesawat kertas + kilau -->
+                  <div class="envelope-pocket" aria-hidden="true">
+                    <svg class="envelope-front-svg" viewBox="0 0 320 206" preserveAspectRatio="none">
+                      <defs>
+                        <linearGradient id="envLeftGrad" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#FFEBA0" />
+                          <stop offset="100%" stop-color="#FAD669" />
+                        </linearGradient>
+                        <linearGradient id="envRightGrad" x1="1" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#FFE896" />
+                          <stop offset="100%" stop-color="#F7CF5B" />
+                        </linearGradient>
+                        <linearGradient id="envBottomGrad" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#FFF0B5" />
+                          <stop offset="100%" stop-color="#FFE07E" />
+                        </linearGradient>
+                      </defs>
+
+                      <!-- Sayap kiri dan kanan -->
+                      <path d="M0 10 L162 112 L0 202 Z" fill="url(#envLeftGrad)" />
+                      <path d="M320 10 L158 112 L320 202 Z" fill="url(#envRightGrad)" />
+                      <!-- Lipatan V depan bawah -->
+                      <path
+                        d="M0 196 L146 98 Q160 89 174 98 L320 196 L320 206 L0 206 Z"
+                        fill="url(#envBottomGrad)"
+                      />
+                      <!-- Garis lipatan halus -->
+                      <path
+                        d="M2 12 L147 100 Q160 108 173 100 L318 12"
+                        fill="none"
+                        stroke="rgba(255,255,255,0.65)"
+                        stroke-width="2"
+                      />
+
+                      <!-- Garis putus-putus melengkung dengan pesawat kertas -->
+                      <path
+                        d="M44 166 C92 162, 134 152, 150 132 C164 114, 138 106, 132 122 C126 138, 166 150, 214 134 C244 124, 266 106, 280 86"
+                        fill="none"
+                        stroke="#FFFFFF"
+                        stroke-opacity="0.9"
+                        stroke-width="2.4"
+                        stroke-linecap="round"
+                        stroke-dasharray="5 6"
+                      />
+                      <!-- Pesawat kertas putih -->
+                      <g transform="translate(274, 58) rotate(12)">
+                        <path d="M0 14 L26 2 L14 24 L11 16 Z" fill="#FFFFFF" />
+                        <path d="M26 2 L11 16 L14 24" fill="#FCE9A6" opacity="0.7" />
+                      </g>
+
+                      <!-- Kilau kecil -->
+                      <path d="M56 122 l2.5 5.5 5.5 2.5 -5.5 2.5 -2.5 5.5 -2.5-5.5 -5.5-2.5 5.5-2.5z" fill="#FFFFFF" fill-opacity="0.9" />
+                      <path d="M250 150 l2 4 4 2 -4 2 -2 4 -2-4 -4-2 4-2z" fill="#FFFFFF" fill-opacity="0.82" />
+                      <circle cx="96" cy="144" r="2.2" fill="#FFFFFF" fill-opacity="0.85" />
+                    </svg>
+
+                    <!-- Label kiri bawah -->
+                    <span class="envelope-label">
+                      <span class="label-dot" aria-hidden="true"></span>
+                      <span data-text="screens.envelope.label">Untuk Sayangku</span>
+                    </span>
+
+                    <!-- Stempel hati bulat kanan bawah -->
+                    <span class="envelope-stamp" id="envelope-stamp" aria-hidden="true">
+                      <svg viewBox="0 0 24 24">
+                        <path d="M12 20.5s-6.8-4.3-9-8.6C1.4 8.6 3.2 5 6.7 4.6c2-.2 3.8.8 5.3 2.5 1.5-1.7 3.3-2.7 5.3-2.5 3.5.4 5.3 4 3.7 7.3-2.2 4.3-9 8.6-9 8.6z"/>
+                      </svg>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <span class="envelope-tap-hint" data-text="screens.envelope.tapHint">
+              Tap untuk membuka
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <!-- LAYAR 3 (KERTAS 1): PERTANYAAN + HATI BERDETAK -->
+      <section class="screen screen--paper" data-screen="2" aria-labelledby="question-title" aria-hidden="true" inert>
+        <article class="paper-sheet">
+          <div class="paper-margin" aria-hidden="true"></div>
+          <div class="paper-body">
+            <span class="pill-badge" data-text="screens.question.badge">Halaman 1</span>
+
+            <div class="scene-illustration scene-illustration--heart" aria-hidden="true">
+              <div class="beating-heart-wrap">
+                <span class="heart-halo"></span>
+                <svg class="beating-heart-svg" viewBox="0 0 80 80">
+                  <defs>
+                    <linearGradient id="heartWarmGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#FF9E9E" />
+                      <stop offset="100%" stop-color="#FF6B78" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M40 67s-22-14-29-27.8C5.4 28.2 11.4 16 22.8 14.8c6.6-.7 12.6 2.8 17.2 8.2 4.6-5.4 10.6-8.9 17.2-8.2 11.4 1.2 17.4 13.4 11.8 24.4C62 53 40 67 40 67z"
+                    fill="url(#heartWarmGrad)"
+                  />
+                  <path
+                    d="M22 25c3-4 8-5 11-3"
+                    fill="none"
+                    stroke="#FFFFFF"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    stroke-opacity="0.65"
+                  />
+                </svg>
+                <span class="mini-sparkle mini-sparkle--1">✦</span>
+                <span class="mini-sparkle mini-sparkle--2">✦</span>
+              </div>
+            </div>
+
+            <h2 class="screen-title" id="question-title" data-text="screens.question.title">
+              Udah siap masuk tahun baru bareng aku?
+            </h2>
+
+            <p class="protest-bubble" id="protest-bubble" role="status" aria-live="polite"></p>
+
+            <div class="card-actions card-actions--stack">
+              <button type="button" class="pill-btn" data-next data-text="screens.question.yesButton">
+                Of course!
+              </button>
+              <button
+                type="button"
+                class="pill-btn pill-btn--soft"
+                id="protest-btn"
+                data-text="screens.question.noButton"
+              >
+                Pikir-pikir dulu
+              </button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- LAYAR 4 (KERTAS 2): YEAYYY! + KOTAK KADO TERBUKA -->
+      <section class="screen screen--paper" data-screen="3" aria-labelledby="yeay-title" aria-hidden="true" inert>
+        <article class="paper-sheet">
+          <div class="paper-margin" aria-hidden="true"></div>
+          <div class="paper-body">
+            <div class="scene-illustration scene-illustration--gift" aria-hidden="true">
+              <div class="gift-box" id="gift-box">
+                <div class="gift-confetti-anchor" id="gift-confetti-anchor"></div>
+                <div class="gift-lid">
+                  <div class="gift-bow">
+                    <span class="bow-loop bow-loop--left"></span>
+                    <span class="bow-loop bow-loop--right"></span>
+                    <span class="bow-knot"></span>
+                  </div>
+                  <div class="gift-lid-bar"></div>
+                </div>
+                <div class="gift-base">
+                  <div class="gift-ribbon-v"></div>
+                  <div class="gift-ribbon-h"></div>
+                </div>
+              </div>
+            </div>
+
+            <h2 class="screen-title" id="yeay-title" data-text="screens.yeay.title">
+              Yeayyy!
+            </h2>
+            <p class="screen-body" data-text="screens.yeay.subtitle">
+              Akhirnya siap juga! Yuk buka kado kecilnya~
+            </p>
+            <div class="card-actions">
+              <button type="button" class="pill-btn" data-next data-text="screens.yeay.button">
+                Buka!
+              </button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- LAYAR 5 (KERTAS 3): HAPPY NEW YEAR 2027! + KEMBANG API -->
+      <section class="screen screen--paper" data-screen="4" aria-labelledby="greeting-title" aria-hidden="true" inert>
+        <article class="paper-sheet">
+          <div class="paper-margin" aria-hidden="true"></div>
+          <div class="paper-body">
+            <div class="scene-illustration scene-illustration--fireworks" aria-hidden="true">
+              <div class="fireworks-stage" id="fireworks-stage">
+                <svg class="fw-static-stars" viewBox="0 0 240 130">
+                  <path d="M28 32 l2.5 5 5 2.5 -5 2.5 -2.5 5 -2.5-5 -5-2.5 5-2.5z" fill="#FFD95A" opacity="0.8" />
+                  <path d="M208 24 l2 4.5 4.5 2 -4.5 2 -2 4.5 -2-4.5 -4.5-2 4.5-2z" fill="#FFB86B" opacity="0.85" />
+                  <circle cx="122" cy="20" r="2.2" fill="#C99A12" opacity="0.45" />
+                  <circle cx="52" cy="96" r="2" fill="#FF8C8C" opacity="0.6" />
+                  <circle cx="192" cy="98" r="2.3" fill="#FFD95A" opacity="0.7" />
+                </svg>
+                <div class="fw-burst fw-burst--1">
+                  <span class="fw-ray" style="--a:0deg;--c:#FFD95A"></span>
+                  <span class="fw-ray" style="--a:30deg;--c:#FF9E7D"></span>
+                  <span class="fw-ray" style="--a:60deg;--c:#FFD95A"></span>
+                  <span class="fw-ray" style="--a:90deg;--c:#FFB84D"></span>
+                  <span class="fw-ray" style="--a:120deg;--c:#FF8E8E"></span>
+                  <span class="fw-ray" style="--a:150deg;--c:#FFD95A"></span>
+                  <span class="fw-ray" style="--a:180deg;--c:#FFB84D"></span>
+                  <span class="fw-ray" style="--a:210deg;--c:#FF9E7D"></span>
+                  <span class="fw-ray" style="--a:240deg;--c:#FFD95A"></span>
+                  <span class="fw-ray" style="--a:270deg;--c:#FF8E8E"></span>
+                  <span class="fw-ray" style="--a:300deg;--c:#FFD95A"></span>
+                  <span class="fw-ray" style="--a:330deg;--c:#FFB84D"></span>
+                </div>
+                <div class="fw-burst fw-burst--2">
+                  <span class="fw-ray" style="--a:15deg;--c:#FF8E8E"></span>
+                  <span class="fw-ray" style="--a:51deg;--c:#FFD95A"></span>
+                  <span class="fw-ray" style="--a:87deg;--c:#FFB84D"></span>
+                  <span class="fw-ray" style="--a:123deg;--c:#FF9E7D"></span>
+                  <span class="fw-ray" style="--a:159deg;--c:#FFD95A"></span>
+                  <span class="fw-ray" style="--a:195deg;--c:#FF8E8E"></span>
+                  <span class="fw-ray" style="--a:231deg;--c:#FFD95A"></span>
+                  <span class="fw-ray" style="--a:267deg;--c:#FFB84D"></span>
+                  <span class="fw-ray" style="--a:303deg;--c:#FF9E7D"></span>
+                  <span class="fw-ray" style="--a:339deg;--c:#FFD95A"></span>
+                </div>
+                <div class="fw-burst fw-burst--3">
+                  <span class="fw-ray" style="--a:0deg;--c:#FFB84D"></span>
+                  <span class="fw-ray" style="--a:45deg;--c:#FFD95A"></span>
+                  <span class="fw-ray" style="--a:90deg;--c:#FF8E8E"></span>
+                  <span class="fw-ray" style="--a:135deg;--c:#FFD95A"></span>
+                  <span class="fw-ray" style="--a:180deg;--c:#FFB84D"></span>
+                  <span class="fw-ray" style="--a:225deg;--c:#FF9E7D"></span>
+                  <span class="fw-ray" style="--a:270deg;--c:#FFD95A"></span>
+                  <span class="fw-ray" style="--a:315deg;--c:#FF8E8E"></span>
+                </div>
+              </div>
+            </div>
+
+            <h2 class="screen-title" id="greeting-title" data-text="screens.greeting.title">
+              Happy New Year 2027!
+            </h2>
+            <p class="screen-body" data-text="screens.greeting.text"></p>
+            <div class="card-actions">
+              <button type="button" class="pill-btn" data-next data-text="screens.greeting.button">
+                Next surprise
+              </button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- LAYAR 6 (KERTAS 4): SURAT UTAMA (Teks Muncul Bertahap & Scrollable) -->
+      <section class="screen screen--paper" data-screen="5" aria-labelledby="letter-title" aria-hidden="true" inert>
+        <article class="paper-sheet paper-sheet--letter">
+          <div class="paper-margin" aria-hidden="true"></div>
+          <div class="paper-body paper-body--letter">
+            <span class="pill-badge" data-text="screens.letter.badge">Surat Kecil Untukmu</span>
+            <h2 class="screen-title screen-title--compact" id="letter-title" data-text="screens.letter.title">
+              Dari Aku yang Sayang Kamu
+            </h2>
+
+            <div class="letter-scroll-wrap">
+              <div
+                class="letter-scroll"
+                id="letter-scroll"
+                tabindex="0"
+                role="region"
+                aria-label="Isi surat Tahun Baru"
+              >
+                <div class="letter-content" id="letter-content"></div>
+              </div>
+              <div class="letter-fade" aria-hidden="true"></div>
+            </div>
+
+            <div class="card-actions">
+              <button type="button" class="pill-btn" data-next data-text="screens.letter.button">
+                Next surprise
+              </button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- LAYAR 7 (KERTAS 5): CHEERS TO 2027! + DUA GELAS BERSULANG -->
+      <section class="screen screen--paper" data-screen="6" aria-labelledby="cheers-title" aria-hidden="true" inert>
+        <article class="paper-sheet">
+          <div class="paper-margin" aria-hidden="true"></div>
+          <div class="paper-body">
+            <div class="scene-illustration scene-illustration--cheers" aria-hidden="true">
+              <div class="cheers-stage">
+                <!-- Kilau clink di atas gelas -->
+                <div class="clink-sparks">
+                  <span></span><span></span><span></span>
+                </div>
+                <!-- Gelembung naik -->
+                <div class="cheers-bubbles">
+                  <span class="bubble bubble--1"></span>
+                  <span class="bubble bubble--2"></span>
+                  <span class="bubble bubble--3"></span>
+                  <span class="bubble bubble--4"></span>
+                  <span class="bubble bubble--5"></span>
+                </div>
+                <!-- Gelas kiri -->
+                <svg class="glass glass--left" viewBox="0 0 64 110">
+                  <path d="M16 14 H48 L43 52 C42 61 36 66 32 66 C28 66 22 61 21 52 Z" fill="#FFF7D6" stroke="#D9A826" stroke-width="2.5" stroke-linejoin="round" />
+                  <path d="M19 32 Q32 36 45 32 L42.5 51 C41.5 58 36 63 32 63 C28 63 22.5 58 21.5 51 Z" fill="#FFD95A" opacity="0.85" />
+                  <line x1="32" y1="66" x2="32" y2="96" stroke="#D9A826" stroke-width="2.8" stroke-linecap="round" />
+                  <ellipse cx="32" cy="98" rx="14" ry="4" fill="#FFE68A" stroke="#D9A826" stroke-width="2.2" />
+                </svg>
+                <!-- Gelas kanan -->
+                <svg class="glass glass--right" viewBox="0 0 64 110">
+                  <path d="M16 14 H48 L43 52 C42 61 36 66 32 66 C28 66 22 61 21 52 Z" fill="#FFF7D6" stroke="#D9A826" stroke-width="2.5" stroke-linejoin="round" />
+                  <path d="M19 32 Q32 36 45 32 L42.5 51 C41.5 58 36 63 32 63 C28 63 22.5 58 21.5 51 Z" fill="#FFD95A" opacity="0.85" />
+                  <line x1="32" y1="66" x2="32" y2="96" stroke="#D9A826" stroke-width="2.8" stroke-linecap="round" />
+                  <ellipse cx="32" cy="98" rx="14" ry="4" fill="#FFE68A" stroke="#D9A826" stroke-width="2.2" />
+                </svg>
+              </div>
+            </div>
+
+            <h2 class="screen-title" id="cheers-title" data-text="screens.cheers.title">
+              Cheers to 2027!
+            </h2>
+            <p class="screen-body" data-text="screens.cheers.text"></p>
+            <div class="card-actions">
+              <button type="button" class="pill-btn" data-next data-text="screens.cheers.button">
+                Last one
+              </button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- LAYAR 8 (KERTAS 6): PENUTUP + SURAT MASUK AMPLOP -->
+      <section class="screen screen--paper" data-screen="7" aria-labelledby="ending-title" aria-hidden="true" inert>
+        <article class="paper-sheet">
+          <div class="paper-margin" aria-hidden="true"></div>
+          <div class="paper-body">
+            <div class="scene-illustration scene-illustration--closing" aria-hidden="true">
+              <div class="closing-stage" id="closing-stage">
+                <!-- Hati beterbangan -->
+                <div class="closing-hearts">
+                  <svg class="closing-heart ch--1" viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.2-8.9C1.1 8.7 3 5 6.5 4.6c2-.2 3.8.9 5.5 2.6 1.7-1.7 3.5-2.8 5.5-2.6C21 5 22.9 8.7 21.2 12.1 19 16.5 12 21 12 21z"/></svg>
+                  <svg class="closing-heart ch--2" viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.2-8.9C1.1 8.7 3 5 6.5 4.6c2-.2 3.8.9 5.5 2.6 1.7-1.7 3.5-2.8 5.5-2.6C21 5 22.9 8.7 21.2 12.1 19 16.5 12 21 12 21z"/></svg>
+                  <svg class="closing-heart ch--3" viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.2-8.9C1.1 8.7 3 5 6.5 4.6c2-.2 3.8.9 5.5 2.6 1.7-1.7 3.5-2.8 5.5-2.6C21 5 22.9 8.7 21.2 12.1 19 16.5 12 21 12 21z"/></svg>
+                  <svg class="closing-heart ch--4" viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.2-8.9C1.1 8.7 3 5 6.5 4.6c2-.2 3.8.9 5.5 2.6 1.7-1.7 3.5-2.8 5.5-2.6C21 5 22.9 8.7 21.2 12.1 19 16.5 12 21 12 21z"/></svg>
+                </div>
+
+                <!-- Mini amplop penutup -->
+                <div class="mini-envelope">
+                  <div class="mini-env-back"></div>
+                  <div class="mini-env-letter"></div>
+                  <div class="mini-env-front"></div>
+                  <div class="mini-env-flap"></div>
+                  <div class="mini-env-seal">
+                    <svg viewBox="0 0 24 24"><path d="M12 20.5s-6.8-4.3-9-8.6C1.4 8.6 3.2 5 6.7 4.6c2-.2 3.8.8 5.3 2.5 1.5-1.7 3.3-2.7 5.3-2.5 3.5.4 5.3 4 3.7 7.3-2.2 4.3-9 8.6-9 8.6z"/></svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <h2 class="screen-title" id="ending-title" data-text="screens.ending.title">
+              Let's make 2027 unforgettable!
+            </h2>
+            <p class="screen-body" data-text="screens.ending.subtitle"></p>
+            <div class="card-actions">
+              <button type="button" class="pill-btn" id="replay-btn" data-text="screens.ending.button">
+                Replay
+              </button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

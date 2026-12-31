@@ -1,0 +1,1809 @@
+/* ==========================================================================
+   Kejutan Tahun Baru 2027 - Stylesheet
+   Mobile-first (360-430px), centered max 440px on desktop
+   Palette:
+     - Background : #FFF9DB
+     - Accent     : #FFD95A
+     - Title      : #C99A12
+     - Body       : #6B5A2E
+   Animations strictly use transform and opacity for smooth 60fps rendering.
+   ========================================================================== */
+
+:root {
+  --bg-cream: #FFF9DB;
+  --bg-cream-deep: #FFF2B8;
+  --card-bg: #FFFEFA;
+  --paper-bg: #FFFDF5;
+  --accent: #FFD95A;
+  --accent-soft: #FFF1B8;
+  --accent-border: rgba(235, 193, 62, 0.58);
+  --title-color: #C99A12;
+  --body-color: #6B5A2E;
+  --body-muted: rgba(107, 90, 46, 0.78);
+  --danger-color: #C75B46;
+  --heart-pink: #FF7582;
+
+  --font-display: 'Fredoka', 'Nunito', ui-rounded, system-ui, sans-serif;
+  --font-body: 'Quicksand', system-ui, -apple-system, sans-serif;
+
+  --card-radius: 24px;
+  --paper-radius: 22px;
+  --card-shadow:
+    0 16px 38px rgba(178, 138, 28, 0.14),
+    0 4px 12px rgba(178, 138, 28, 0.08);
+  --btn-shadow:
+    0 6px 16px rgba(212, 166, 34, 0.28),
+    0 2px 4px rgba(107, 90, 46, 0.08);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: var(--bg-cream);
+  color: var(--body-color);
+  font-family: var(--font-body);
+  font-weight: 600;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+/* ==========================================================================
+   Latar Belakang: Pola Pita & Hati + Partikel Melayang
+   ========================================================================== */
+
+.bg-pattern {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.42;
+  background-color: var(--bg-cream);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23E5BC3B' stroke-opacity='0.22' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M26 28c0-3.5 3.5-5.5 6.2-3.2 1.2 1 1.8 2.2 1.8 3.2 0-1 .6-2.2 1.8-3.2 2.7-2.3 6.2-.3 6.2 3.2 0 4.8-5.3 8.1-8 10.2-2.7-2.1-8-5.4-8-10.2z'/%3E%3Cpath d='M84 26c4 4 8-2 12 2s8-2 10 1'/%3E%3Cpath d='M82 31c-2.5-2.5-6-1.5-5.5 1.8.4 2.4 3.8 3.2 5.5-1.8zm0 0c2.5-2.5 6-1.5 5.5 1.8-.4 2.4-3.8 3.2-5.5-1.8zm0 0l-2.5 6m2.5-6l2.5 6'/%3E%3Cpath d='M18 82c4-3 7 3 11 0s6-3 9 0'/%3E%3Cpath d='M82 86c0-3.2 3.2-5 5.6-2.9 1.1.9 1.6 2 1.6 2.9 0-.9.5-2 1.6-2.9 2.4-2.1 5.6-.3 5.6 2.9 0 4.4-4.8 7.4-7.2 9.3-2.4-1.9-7.2-4.9-7.2-9.3z'/%3E%3Ccircle cx='58' cy='58' r='1.6' fill='%23E5BC3B' fill-opacity='0.22' stroke='none'/%3E%3Ccircle cx='12' cy='52' r='1.3' fill='%23E5BC3B' fill-opacity='0.18' stroke='none'/%3E%3Ccircle cx='106' cy='62' r='1.3' fill='%23E5BC3B' fill-opacity='0.18' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 120px 120px;
+}
+
+.bg-particles,
+.confetti-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bg-particles {
+  z-index: 1;
+}
+
+.confetti-layer {
+  z-index: 30;
+}
+
+.ambient-particle {
+  position: absolute;
+  bottom: -40px;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: ambient-drift var(--duration, 16s) linear var(--delay, 0s) infinite;
+}
+
+.ambient-particle svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes ambient-drift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.75);
+  }
+  12% {
+    opacity: var(--max-opacity, 0.48);
+  }
+  50% {
+    transform: translate3d(var(--sway, 16px), -55vh, 0) rotate(12deg) scale(1);
+  }
+  88% {
+    opacity: var(--max-opacity, 0.48);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--sway, 16px) * -0.6), -112vh, 0) rotate(-14deg) scale(0.85);
+  }
+}
+
+/* ==========================================================================
+   Tombol Musik Mengambang & Aksesibilitas
+   ========================================================================== */
+
+.music-toggle {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
+  z-index: 40;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--accent-border);
+  background: rgba(255, 254, 248, 0.92);
+  color: var(--body-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(178, 138, 28, 0.14);
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+.music-toggle:hover {
+  transform: translate3d(0, -2px, 0) scale(1.04);
+}
+
+.music-toggle:active {
+  transform: translate3d(0, 1px, 0) scale(0.95);
+}
+
+.music-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+.music-toggle .icon-sound-on {
+  display: none;
+}
+
+.music-toggle.is-playing {
+  background: var(--accent);
+  border-color: rgba(201, 154, 18, 0.45);
+}
+
+.music-toggle.is-playing .icon-sound-on {
+  display: block;
+}
+
+.music-toggle.is-playing .icon-sound-off {
+  display: none;
+}
+
+.music-toggle.is-unavailable {
+  opacity: 0.45;
+}
+
+:focus-visible {
+  outline: 3px solid var(--title-color);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   Layout Utama (Mobile-First 360-430px, Maks. 440px di Tengah)
+   ========================================================================== */
+
+.app-shell {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 440px;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0 auto;
+  padding: max(18px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  perspective: 1400px;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) scale(0.98);
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    opacity 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.44s;
+  will-change: transform, opacity;
+}
+
+.screen:focus {
+  outline: none;
+}
+
+.screen.is-active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  pointer-events: auto;
+  visibility: visible;
+  transition:
+    opacity 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s;
+}
+
+.screen.is-leaving {
+  opacity: 0;
+  transform: translate3d(0, -18px, 0) scale(0.98);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/* Transisi membalik halaman untuk seluruh layar kertas surat */
+.screen--paper {
+  transform-origin: left center;
+  transform: translate3d(42px, 0, 0) rotateY(14deg) scale(0.96);
+  transition:
+    opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.48s;
+}
+
+.screen--paper.is-active {
+  transform: translate3d(0, 0, 0) rotateY(0deg) scale(1);
+  transition:
+    opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s;
+}
+
+.screen--paper.is-leaving {
+  opacity: 0;
+  transform: translate3d(-42px, 0, 0) rotateY(-14deg) scale(0.96);
+}
+
+/* ==========================================================================
+   Layar 1: Card Password & Tipografi Umum
+   ========================================================================== */
+
+.card {
+  width: 100%;
+  max-height: calc(100dvh - 36px);
+  background: var(--card-bg);
+  border: 1.5px solid var(--accent-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  padding: clamp(20px, 4.2vh, 30px) clamp(18px, 5vw, 26px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.pill-badge {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 9999px;
+  background: var(--accent-soft);
+  border: 1px solid rgba(255, 217, 90, 0.8);
+  color: var(--body-color);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  margin-bottom: 10px;
+}
+
+.screen-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.36rem, 5.1vw, 1.68rem);
+  line-height: 1.24;
+  color: var(--title-color);
+  letter-spacing: 0.01em;
+}
+
+.screen-title--compact {
+  font-size: clamp(1.24rem, 4.8vw, 1.48rem);
+  margin-bottom: 10px;
+}
+
+.screen-body {
+  margin: 10px 0 0;
+  font-size: clamp(0.94rem, 3.6vw, 1.02rem);
+  line-height: 1.62;
+  color: var(--body-color);
+  max-width: 34ch;
+}
+
+.screen-body:empty {
+  display: none;
+}
+
+/* ==========================================================================
+   Tombol Pill
+   ========================================================================== */
+
+.card-actions {
+  width: 100%;
+  margin-top: clamp(16px, 2.8vh, 22px);
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.card-actions--stack {
+  flex-direction: column;
+  align-items: center;
+}
+
+@media (min-width: 380px) {
+  .card-actions--stack {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+.pill-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 146px;
+  padding: 12px 24px;
+  border: 1.5px solid rgba(201, 154, 18, 0.28);
+  border-radius: 9999px;
+  background: var(--accent);
+  color: var(--body-color);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.98rem;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: var(--btn-shadow);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+  will-change: transform;
+}
+
+.pill-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(255, 255, 255, 0.26);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+.pill-btn:hover {
+  transform: translate3d(0, -2px, 0) scale(1.02);
+}
+
+.pill-btn:hover::after {
+  opacity: 1;
+}
+
+.pill-btn:active {
+  transform: translate3d(0, 1px, 0) scale(0.96);
+}
+
+.pill-btn:disabled {
+  cursor: default;
+  opacity: 0.72;
+  transform: none;
+}
+
+.pill-btn--soft {
+  background: #FFF6D1;
+  border-color: var(--accent-border);
+  box-shadow: 0 4px 12px rgba(178, 138, 28, 0.12);
+}
+
+/* ==========================================================================
+   Layar 1: Password & Keypad
+   ========================================================================== */
+
+.lock-card.is-shaking {
+  animation: card-shake 0.44s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes card-shake {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  18% {
+    transform: translate3d(-9px, 0, 0);
+  }
+  36% {
+    transform: translate3d(8px, 0, 0);
+  }
+  54% {
+    transform: translate3d(-6px, 0, 0);
+  }
+  72% {
+    transform: translate3d(5px, 0, 0);
+  }
+  90% {
+    transform: translate3d(-2px, 0, 0);
+  }
+}
+
+.heart-indicators {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 2.5vw, 12px);
+  margin: clamp(14px, 2.6vh, 20px) 0 10px;
+}
+
+.heart-dot {
+  width: clamp(24px, 6.2vw, 28px);
+  height: clamp(24px, 6.2vw, 28px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(201, 154, 18, 0.34);
+  transform: scale(0.9);
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+}
+
+.heart-dot svg {
+  width: 100%;
+  height: 100%;
+  fill: rgba(255, 217, 90, 0.2);
+  stroke: rgba(201, 154, 18, 0.55);
+  stroke-width: 1.8;
+}
+
+.heart-dot.is-filled {
+  transform: scale(1.14);
+}
+
+.heart-dot.is-filled svg {
+  fill: var(--accent);
+  stroke: var(--title-color);
+}
+
+.lock-hint {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--body-muted);
+}
+
+.lock-hint .hint-label {
+  font-weight: 700;
+  color: var(--body-color);
+}
+
+.lock-feedback {
+  min-height: 20px;
+  margin: 6px 0 clamp(10px, 1.8vh, 14px);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--danger-color);
+  opacity: 0;
+  transform: translate3d(0, -4px, 0);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.lock-feedback.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.keypad {
+  width: 100%;
+  max-width: 276px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(8px, 2vw, 12px);
+}
+
+.key-btn {
+  height: clamp(48px, 7.2dvh, 56px);
+  border-radius: 9999px;
+  border: 1.5px solid var(--accent-border);
+  background: #FFFDF2;
+  color: var(--body-color);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(178, 138, 28, 0.1);
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.14s ease;
+  will-change: transform;
+}
+
+.key-btn:hover {
+  transform: translate3d(0, -2px, 0);
+  background: var(--accent-soft);
+}
+
+.key-btn:active {
+  transform: translate3d(0, 1px, 0) scale(0.93);
+  background: var(--accent);
+}
+
+.key-btn--action {
+  background: #FFF5CC;
+}
+
+.key-btn--action svg {
+  width: 22px;
+  height: 22px;
+}
+
+.key-spacer {
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Layar 2: Amplop Kuning Pastel (Tanpa Card Putih)
+   ========================================================================== */
+
+.envelope-scene {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.envelope-trigger {
+  position: relative;
+  width: 85%;
+  max-width: 360px;
+  padding: 90px 0 18px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  font: inherit;
+}
+
+.envelope-trigger:focus-visible {
+  border-radius: 24px;
+}
+
+.envelope-drop {
+  width: 100%;
+  will-change: transform, opacity;
+}
+
+.screen--envelope.is-active .envelope-drop {
+  animation: envelope-drop-bounce 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.envelope-float {
+  width: 100%;
+  will-change: transform;
+}
+
+.screen--envelope.is-active .envelope-float {
+  animation: envelope-gentle-float 3.4s ease-in-out 0.88s infinite;
+}
+
+.envelope {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 320 / 206;
+  perspective: 900px;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 18px 28px rgba(178, 138, 28, 0.22));
+}
+
+/* Tutup belakang segitiga dengan titik-titik putih di tepinya */
+.envelope-flap-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -54%;
+  height: 60%;
+  z-index: 2;
+  transform-origin: 50% 96%;
+  transform: rotateX(-24deg);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.envelope-flap-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.envelope-interior {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #F3C754 0%, #E7B73F 100%);
+}
+
+/* Kertas surat bergaris yang menyembul */
+.envelope-letter-peek {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 12%;
+  height: 112%;
+  z-index: 3;
+  border-radius: 14px;
+  background-color: var(--paper-bg);
+  border: 1.5px solid rgba(235, 193, 62, 0.55);
+  box-shadow: 0 6px 18px rgba(140, 106, 20, 0.14);
+  padding: 16px 14px 12px;
+  overflow: hidden;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s ease;
+  will-change: transform, opacity;
+}
+
+.peek-paper-lines {
+  position: absolute;
+  inset: 14px 12px 10px;
+  background-image: linear-gradient(
+    to bottom,
+    transparent 23px,
+    rgba(224, 186, 76, 0.25) 24px
+  );
+  background-size: 100% 24px;
+  pointer-events: none;
+}
+
+.peek-heading {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1rem, 4.4vw, 1.24rem);
+  color: var(--title-color);
+  letter-spacing: 0.01em;
+}
+
+.peek-heart-icon {
+  width: 18px;
+  height: 18px;
+  fill: var(--heart-pink);
+  flex-shrink: 0;
+}
+
+/* Lipatan depan V + pesawat kertas + kilau + label + stempel */
+.envelope-pocket {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.envelope-front-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.envelope-label {
+  position: absolute;
+  left: 7%;
+  bottom: 11%;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 8px;
+  background: rgba(255, 254, 248, 0.96);
+  box-shadow: 0 3px 10px rgba(154, 118, 22, 0.16);
+  color: var(--body-color);
+  font-family: var(--font-display);
+  font-size: clamp(0.72rem, 3vw, 0.82rem);
+  font-weight: 600;
+  transform: rotate(-2deg);
+}
+
+.label-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--title-color);
+  opacity: 0.65;
+}
+
+.envelope-stamp {
+  position: absolute;
+  right: 7%;
+  bottom: 10%;
+  z-index: 5;
+  width: clamp(34px, 10vw, 40px);
+  height: clamp(34px, 10vw, 40px);
+  border-radius: 50%;
+  background: #FFFEFA;
+  box-shadow: 0 4px 12px rgba(154, 118, 22, 0.2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  animation: stamp-heartbeat 1.55s ease-in-out infinite;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+  will-change: transform, opacity;
+}
+
+.envelope-stamp svg {
+  width: 58%;
+  height: 58%;
+  fill: var(--heart-pink);
+}
+
+.envelope-tap-hint {
+  margin-top: 22px;
+  padding: 6px 16px;
+  border-radius: 9999px;
+  background: rgba(255, 254, 248, 0.78);
+  border: 1px solid var(--accent-border);
+  color: var(--body-color);
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  animation: hint-pulse 2.2s ease-in-out infinite;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+/* Tahap Animasi Saat Amplop Diklik */
+.envelope.is-opening .envelope-stamp {
+  animation: none;
+  opacity: 0;
+  transform: scale(1.45);
+}
+
+.envelope.is-opening .envelope-flap-wrap {
+  transform: rotateX(40deg);
+}
+
+.envelope.is-opening .envelope-letter-peek {
+  transform: translate3d(0, -84px, 0) scale(1.04);
+}
+
+.envelope.is-expanding .envelope-letter-peek {
+  z-index: 8;
+  transform: translate3d(0, -48px, 0) scale(1.34);
+  opacity: 0;
+}
+
+.envelope.is-expanding .envelope-pocket,
+.envelope.is-expanding .envelope-flap-wrap,
+.envelope.is-expanding .envelope-interior {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.envelope-trigger.is-opening .envelope-tap-hint {
+  opacity: 0;
+  transform: translate3d(0, 6px, 0);
+}
+
+@keyframes envelope-drop-bounce {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -140px, 0) scale(0.84);
+  }
+  60% {
+    opacity: 1;
+    transform: translate3d(0, 12px, 0) scale(1.03);
+  }
+  80% {
+    transform: translate3d(0, -6px, 0) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes envelope-gentle-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes stamp-heartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  16% {
+    transform: scale(1.16);
+  }
+  30% {
+    transform: scale(0.98);
+  }
+  44% {
+    transform: scale(1.12);
+  }
+  62% {
+    transform: scale(1);
+  }
+}
+
+@keyframes hint-pulse {
+  0%, 100% {
+    opacity: 0.78;
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(0, -3px, 0);
+  }
+}
+
+/* ==========================================================================
+   Layar 3-8: Kertas Surat Bergaris (Konsisten di Semua Halaman)
+   ========================================================================== */
+
+.paper-sheet {
+  position: relative;
+  width: 100%;
+  max-height: calc(100dvh - 38px);
+  background-color: var(--paper-bg);
+  background-image: linear-gradient(
+    to bottom,
+    transparent 27px,
+    rgba(224, 186, 76, 0.22) 28px
+  );
+  background-size: 100% 28px;
+  background-position: 0 18px;
+  border: 1.5px solid var(--accent-border);
+  border-radius: var(--paper-radius);
+  box-shadow:
+    0 18px 40px rgba(178, 138, 28, 0.15),
+    0 4px 12px rgba(178, 138, 28, 0.08);
+  overflow: hidden;
+}
+
+/* Garis tepi vertikal khas kertas surat */
+.paper-margin {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 24px;
+  width: 1.5px;
+  background: rgba(235, 162, 130, 0.26);
+  pointer-events: none;
+}
+
+.paper-body {
+  position: relative;
+  z-index: 1;
+  padding: clamp(20px, 3.8vh, 28px) clamp(20px, 5.5vw, 28px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.paper-body--letter {
+  padding-bottom: clamp(18px, 3vh, 24px);
+}
+
+/* ==========================================================================
+   Ilustrasi CSS/SVG di Setiap Halaman Surat
+   ========================================================================== */
+
+.scene-illustration {
+  width: 100%;
+  height: clamp(112px, 19dvh, 146px);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* 1. Hati yang Berdetak */
+.beating-heart-wrap {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.heart-halo {
+  position: absolute;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: rgba(255, 158, 158, 0.24);
+  will-change: transform, opacity;
+}
+
+.screen.is-active .heart-halo {
+  animation: heart-halo-pulse 1.5s ease-out infinite;
+}
+
+.beating-heart-svg {
+  position: relative;
+  z-index: 2;
+  width: 78px;
+  height: 78px;
+  will-change: transform;
+}
+
+.screen.is-active .beating-heart-svg {
+  animation: stamp-heartbeat 1.5s ease-in-out infinite;
+}
+
+.mini-sparkle {
+  position: absolute;
+  color: var(--title-color);
+  font-size: 0.95rem;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.mini-sparkle--1 {
+  top: 8px;
+  right: 6px;
+}
+
+.mini-sparkle--2 {
+  bottom: 12px;
+  left: 6px;
+}
+
+.screen.is-active .mini-sparkle--1 {
+  animation: sparkle-twinkle 2.1s ease-in-out infinite;
+}
+
+.screen.is-active .mini-sparkle--2 {
+  animation: sparkle-twinkle 2.1s ease-in-out 0.9s infinite;
+}
+
+@keyframes heart-halo-pulse {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.85);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+}
+
+@keyframes sparkle-twinkle {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.75) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15) rotate(20deg);
+  }
+}
+
+/* 2. Kotak Kado Terbuka */
+.gift-box {
+  position: relative;
+  width: 96px;
+  height: 92px;
+  margin-top: 14px;
+}
+
+.gift-confetti-anchor {
+  position: absolute;
+  left: 50%;
+  top: 20px;
+  width: 1px;
+  height: 1px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.gift-lid {
+  position: relative;
+  z-index: 3;
+  width: 104px;
+  margin-left: -4px;
+  transform-origin: left bottom;
+  transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+  will-change: transform;
+}
+
+.gift-box.is-open .gift-lid {
+  transform: translate3d(-4px, -22px, 0) rotate(-18deg);
+}
+
+.gift-bow {
+  position: relative;
+  width: 48px;
+  height: 20px;
+  margin: 0 auto -2px;
+}
+
+.bow-loop {
+  position: absolute;
+  bottom: 0;
+  width: 22px;
+  height: 16px;
+  border: 3.5px solid #FF8585;
+  border-radius: 50% 50% 0 50%;
+  background: rgba(255, 166, 166, 0.35);
+}
+
+.bow-loop--left {
+  left: 2px;
+  transform: rotate(18deg);
+}
+
+.bow-loop--right {
+  right: 2px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-18deg);
+}
+
+.bow-knot {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #FF7582;
+  transform: translate3d(-50%, 2px, 0);
+}
+
+.gift-lid-bar {
+  height: 20px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #FFE484 0%, #FFD24C 100%);
+  border: 1.5px solid rgba(201, 154, 18, 0.4);
+  box-shadow: 0 4px 10px rgba(178, 138, 28, 0.16);
+}
+
+.gift-base {
+  position: relative;
+  z-index: 2;
+  width: 92px;
+  height: 62px;
+  margin: -2px auto 0;
+  border-radius: 6px 6px 14px 14px;
+  background: linear-gradient(180deg, #FFECA6 0%, #FFE07A 100%);
+  border: 1.5px solid rgba(201, 154, 18, 0.38);
+  overflow: hidden;
+  box-shadow: 0 10px 18px rgba(178, 138, 28, 0.16);
+}
+
+.gift-ribbon-v {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 16px;
+  background: #FF8B94;
+  transform: translate3d(-50%, 0, 0);
+}
+
+.gift-ribbon-h {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 22px;
+  height: 12px;
+  background: rgba(255, 139, 148, 0.45);
+}
+
+.gift-burst-piece {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* 3. Kembang Api (Happy New Year 2027) */
+.fireworks-stage {
+  position: relative;
+  width: 240px;
+  height: 126px;
+  border-radius: 18px;
+  background: radial-gradient(circle at 50% 60%, #FFF3C4 0%, #FFF9E4 75%, transparent 100%);
+  overflow: hidden;
+}
+
+.fw-static-stars {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.fw-burst {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+}
+
+.fw-burst--1 {
+  left: 50%;
+  top: 44%;
+}
+
+.fw-burst--2 {
+  left: 24%;
+  top: 56%;
+  transform: scale(0.78);
+}
+
+.fw-burst--3 {
+  left: 76%;
+  top: 50%;
+  transform: scale(0.84);
+}
+
+.fw-ray {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 4px;
+  height: 22px;
+  margin-left: -2px;
+  margin-top: -22px;
+  border-radius: 9999px;
+  background: var(--c, #FFD95A);
+  transform-origin: 50% 100%;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.screen.is-active .fw-burst--1 .fw-ray {
+  animation: fw-bloom 2.2s cubic-bezier(0.16, 1, 0.3, 1) 0.1s infinite;
+}
+
+.screen.is-active .fw-burst--2 .fw-ray {
+  animation: fw-bloom 2.2s cubic-bezier(0.16, 1, 0.3, 1) 0.8s infinite;
+}
+
+.screen.is-active .fw-burst--3 .fw-ray {
+  animation: fw-bloom 2.2s cubic-bezier(0.16, 1, 0.3, 1) 1.45s infinite;
+}
+
+@keyframes fw-bloom {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--a)) translate3d(0, 0, 0) scaleY(0.25);
+  }
+  25% {
+    opacity: 1;
+    transform: rotate(var(--a)) translate3d(0, -14px, 0) scaleY(1);
+  }
+  70% {
+    opacity: 0.85;
+    transform: rotate(var(--a)) translate3d(0, -28px, 0) scaleY(0.55);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--a)) translate3d(0, -34px, 0) scaleY(0.2);
+  }
+}
+
+/* 4. Teks Protes Lucu (Halaman Pertanyaan) */
+.protest-bubble {
+  min-height: 2.6em;
+  margin: 10px 0 0;
+  padding: 8px 14px;
+  border-radius: 16px;
+  background: #FFF4C4;
+  border: 1px dashed rgba(201, 154, 18, 0.45);
+  color: var(--body-color);
+  font-size: 0.88rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translate3d(0, 6px, 0) scale(0.96);
+  transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.protest-bubble.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.protest-bubble.is-pop {
+  animation: protest-pop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes protest-pop {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.94);
+  }
+  50% {
+    transform: translate3d(0, -3px, 0) scale(1.04);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* 5. Surat Utama (Teks Muncul Bertahap & Scroll) */
+.letter-scroll-wrap {
+  position: relative;
+  width: 100%;
+  border-radius: 16px;
+  background: rgba(255, 253, 245, 0.65);
+  border: 1px solid rgba(235, 193, 62, 0.45);
+  overflow: hidden;
+}
+
+.letter-scroll {
+  max-height: min(44dvh, 320px);
+  overflow-y: auto;
+  padding: 16px 16px 34px;
+  text-align: left;
+  color: var(--body-color);
+  font-size: 0.94rem;
+  line-height: 1.72;
+  user-select: text;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(201, 154, 18, 0.35) transparent;
+}
+
+.letter-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.letter-scroll::-webkit-scrollbar-thumb {
+  background: rgba(201, 154, 18, 0.35);
+  border-radius: 9999px;
+}
+
+.letter-content p {
+  margin: 0 0 12px;
+}
+
+.letter-content p:last-child {
+  margin-bottom: 0;
+}
+
+.letter-reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition: opacity 0.48s ease, transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.letter-reveal-item.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.letter-signature {
+  margin-top: 16px !important;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--title-color);
+}
+
+.letter-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 44px;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 253, 245, 0) 0%,
+    rgba(255, 253, 245, 0.96) 85%,
+    rgba(255, 253, 245, 1) 100%
+  );
+  opacity: 1;
+  transition: opacity 0.25s ease;
+}
+
+.letter-scroll-wrap.is-at-bottom .letter-fade {
+  opacity: 0;
+}
+
+/* 6. Dua Gelas Bersulang + Gelembung Naik (Cheers to 2027!) */
+.cheers-stage {
+  position: relative;
+  width: 150px;
+  height: 118px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.glass {
+  width: 60px;
+  height: 102px;
+  will-change: transform;
+}
+
+.glass--left {
+  transform-origin: 50% 90%;
+}
+
+.glass--right {
+  transform-origin: 50% 90%;
+}
+
+.screen.is-active .glass--left {
+  animation: clink-left 2.6s ease-in-out infinite;
+}
+
+.screen.is-active .glass--right {
+  animation: clink-right 2.6s ease-in-out infinite;
+}
+
+@keyframes clink-left {
+  0%, 100% {
+    transform: translate3d(-4px, 0, 0) rotate(-6deg);
+  }
+  42% {
+    transform: translate3d(5px, -3px, 0) rotate(12deg);
+  }
+  58% {
+    transform: translate3d(2px, -1px, 0) rotate(7deg);
+  }
+}
+
+@keyframes clink-right {
+  0%, 100% {
+    transform: translate3d(4px, 0, 0) rotate(6deg);
+  }
+  42% {
+    transform: translate3d(-5px, -3px, 0) rotate(-12deg);
+  }
+  58% {
+    transform: translate3d(-2px, -1px, 0) rotate(-7deg);
+  }
+}
+
+.clink-sparks {
+  position: absolute;
+  left: 50%;
+  top: 12px;
+  width: 24px;
+  height: 24px;
+  transform: translate3d(-50%, 0, 0);
+}
+
+.clink-sparks span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 3px;
+  height: 10px;
+  border-radius: 9999px;
+  background: var(--title-color);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.clink-sparks span:nth-child(1) {
+  transform-origin: 50% 100%;
+  transform: translate3d(-50%, -10px, 0) rotate(-32deg);
+}
+
+.clink-sparks span:nth-child(2) {
+  transform-origin: 50% 100%;
+  transform: translate3d(-50%, -12px, 0) rotate(0deg);
+}
+
+.clink-sparks span:nth-child(3) {
+  transform-origin: 50% 100%;
+  transform: translate3d(-50%, -10px, 0) rotate(32deg);
+}
+
+.screen.is-active .clink-sparks span {
+  animation: clink-flash 2.6s ease-in-out infinite;
+}
+
+@keyframes clink-flash {
+  0%, 35%, 65%, 100% {
+    opacity: 0;
+  }
+  44% {
+    opacity: 1;
+  }
+}
+
+.cheers-bubbles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.bubble {
+  position: absolute;
+  bottom: 42px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #FFD95A;
+  border: 1px solid rgba(201, 154, 18, 0.5);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.bubble--1 { left: 42px; }
+.bubble--2 { left: 56px; width: 5px; height: 5px; }
+.bubble--3 { left: 74px; width: 8px; height: 8px; }
+.bubble--4 { left: 92px; width: 5px; height: 5px; }
+.bubble--5 { left: 102px; }
+
+.screen.is-active .bubble--1 { animation: bubble-rise 2.2s ease-out 0.1s infinite; }
+.screen.is-active .bubble--2 { animation: bubble-rise 1.9s ease-out 0.6s infinite; }
+.screen.is-active .bubble--3 { animation: bubble-rise 2.4s ease-out 0.9s infinite; }
+.screen.is-active .bubble--4 { animation: bubble-rise 2.0s ease-out 0.35s infinite; }
+.screen.is-active .bubble--5 { animation: bubble-rise 2.3s ease-out 1.2s infinite; }
+
+@keyframes bubble-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.6);
+  }
+  20% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -48px, 0) scale(1.1);
+  }
+}
+
+/* 7. Penutup: Surat Masuk Kembali ke Amplop + Amplop Tertutup + Hati Beterbangan */
+.closing-stage {
+  position: relative;
+  width: 170px;
+  height: 128px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 6px;
+}
+
+.mini-envelope {
+  position: relative;
+  width: 118px;
+  height: 76px;
+  perspective: 600px;
+}
+
+.mini-env-back {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 10px;
+  background: #F4C955;
+  box-shadow: 0 10px 20px rgba(178, 138, 28, 0.18);
+}
+
+.mini-env-letter {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: -26px;
+  height: 58px;
+  z-index: 2;
+  border-radius: 8px;
+  background-color: var(--paper-bg);
+  background-image: linear-gradient(to bottom, transparent 11px, rgba(224, 186, 76, 0.28) 12px);
+  background-size: 100% 12px;
+  border: 1.5px solid rgba(235, 193, 62, 0.65);
+  transform: translate3d(0, 0, 0);
+  will-change: transform, opacity;
+}
+
+.mini-env-front {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: 10px;
+  background:
+    linear-gradient(147deg, transparent 49%, #FCE083 50%),
+    linear-gradient(-147deg, transparent 49%, #FFE99E 50%);
+  background-color: transparent;
+  overflow: hidden;
+}
+
+.mini-env-front::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 56%;
+  background: linear-gradient(180deg, #FFF1B8 0%, #FFE07D 100%);
+  clip-path: polygon(0 100%, 50% 8%, 100% 100%);
+}
+
+.mini-env-flap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 46px;
+  z-index: 4;
+  background: #F9D466;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: 50% 0%;
+  transform: rotateX(165deg);
+  will-change: transform;
+}
+
+.mini-env-seal {
+  position: absolute;
+  left: 50%;
+  top: 32px;
+  z-index: 5;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  border-radius: 50%;
+  background: #FFFEFA;
+  box-shadow: 0 3px 8px rgba(154, 118, 22, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.4);
+  will-change: transform, opacity;
+}
+
+.mini-env-seal svg {
+  width: 14px;
+  height: 14px;
+  fill: var(--heart-pink);
+}
+
+.closing-stage.is-animated .mini-env-letter {
+  animation: letter-tuck-in 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+}
+
+.closing-stage.is-animated .mini-env-flap {
+  animation: flap-seal-shut 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.75s forwards;
+}
+
+.closing-stage.is-animated .mini-env-seal {
+  animation: seal-pop-in 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) 1.25s forwards;
+}
+
+@keyframes letter-tuck-in {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  80% {
+    opacity: 1;
+    transform: translate3d(0, 34px, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 38px, 0);
+  }
+}
+
+@keyframes flap-seal-shut {
+  0% {
+    transform: rotateX(165deg);
+  }
+  100% {
+    transform: rotateX(0deg);
+  }
+}
+
+@keyframes seal-pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.closing-hearts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.closing-heart {
+  position: absolute;
+  bottom: 34px;
+  width: 16px;
+  height: 16px;
+  fill: var(--heart-pink);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.ch--1 { left: 42px; }
+.ch--2 { left: 78px; width: 19px; height: 19px; fill: #FFD95A; }
+.ch--3 { left: 108px; }
+.ch--4 { left: 64px; width: 14px; height: 14px; }
+
+.closing-stage.is-animated .ch--1 {
+  animation: heart-float-up 2.5s ease-out 1.3s infinite;
+}
+.closing-stage.is-animated .ch--2 {
+  animation: heart-float-up 2.8s ease-out 1.6s infinite;
+}
+.closing-stage.is-animated .ch--3 {
+  animation: heart-float-up 2.4s ease-out 1.9s infinite;
+}
+.closing-stage.is-animated .ch--4 {
+  animation: heart-float-up 2.6s ease-out 2.2s infinite;
+}
+
+@keyframes heart-float-up {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.6) rotate(-8deg);
+  }
+  20% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(6px, -68px, 0) scale(1.05) rotate(10deg);
+  }
+}
+
+/* ==========================================================================
+   Partikel Ledakan Hati & Confetti
+   ========================================================================== */
+
+.burst-particle {
+  position: fixed;
+  left: 50%;
+  top: 46%;
+  pointer-events: none;
+  will-change: transform, opacity;
+  opacity: 0;
+}
+
+.burst-particle svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.burst-confetti-dot {
+  border-radius: 3px;
+}
+
+/* ==========================================================================
+   Penghormatan Preferensi Gerakan Terbatas (prefers-reduced-motion)
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-particles,
+  .ambient-particle {
+    display: none;
+  }
+
+  .screen,
+  .screen.is-active,
+  .screen.is-leaving,
+  .screen--paper,
+  .screen--paper.is-active,
+  .screen--paper.is-leaving {
+    transform: none;
+    transition: opacity 0.2s ease, visibility 0s linear 0s;
+  }
+
+  .screen--envelope.is-active .envelope-drop,
+  .screen--envelope.is-active .envelope-float,
+  .envelope-stamp,
+  .envelope-tap-hint,
+  .screen.is-active .heart-halo,
+  .screen.is-active .beating-heart-svg,
+  .screen.is-active .mini-sparkle,
+  .screen.is-active .fw-burst .fw-ray,
+  .screen.is-active .glass,
+  .screen.is-active .clink-sparks span,
+  .screen.is-active .bubble,
+  .closing-stage.is-animated .closing-heart {
+    animation: none;
+  }
+
+  .lock-card.is-shaking,
+  .protest-bubble.is-pop {
+    animation: none;
+  }
+
+  .letter-reveal-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .closing-stage.is-animated .mini-env-letter {
+    animation: none;
+    opacity: 0;
+  }
+
+  .closing-stage.is-animated .mini-env-flap {
+    animation: none;
+    transform: rotateX(0deg);
+  }
+
+  .closing-stage.is-animated .mini-env-seal {
+    animation: none;
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .pill-btn,
+  .key-btn,
+  .music-toggle,
+  .heart-dot {
+    transition: opacity 0.15s ease;
+  }
+
+  .pill-btn:hover,
+  .pill-btn:active,
+  .key-btn:hover,
+  .key-btn:active,
+  .music-toggle:hover,
+  .music-toggle:active {
+    transform: none;
+  }
+
+  .letter-scroll {
+    scroll-behavior: auto;
+  }
+}
